@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FIRST PAGE </title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <script src="./JAVASCRIPT/firstpagejs.js"></script>
+    <link rel="stylesheet" href="./CSS/firstpagecss.css">
+    <style>
+#image
+{
+    width: 250px;
+    height: 250px;
+    position: absolute;
+    top: 180px;
+    left: 80px;
+}
+#top
+{
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    width: 100%;
+    height: 100px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+}
+#normal_eye
+{
+    position: fixed;
+    left: 840px;
+    top: 240px;
+    bottom: 177px;
+    cursor: pointer;
+    color: #1a0131;
+}
+#slash_eye
+{
+    position: fixed;
+    left: 840px;
+    top: 240px;
+    bottom: 177px;
+    cursor: pointer;
+    color: #1a0131;
+}
+.white_color
+{
+    color: black;
+}
+body
+{
+    background-size: cover;
+    color: white;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+} 
+#bg_image_kbc
+{
+    border-radius: 250px;
+    filter: blur(6px);
+    width: 400px;
+    position: absolute;
+    top: 150px;
+    left: 530px;
+    z-index:-1;
+}
+#form_page
+{
+   margin-left: 520px;
+   margin-top: -450px;
+}
+#showtimer
+{
+    background-color:white;
+    width: 200px;
+    padding-left: 25px;
+    height: 40px;
+    border-top-left-radius: 22px;
+    border-bottom-right-radius: 22px;
+    color: black;
+    font-size: 30px;
+    padding-top: 5px;
+    margin-top: -490px;
+    margin-left: 85px;
+}
+#msg
+{
+    background-color: white;
+    width: 250px;
+    height: 40px;
+    font-size: 30px;
+    padding-top: 7px;
+    padding-left: 7px;
+    border-top-left-radius: 22px;
+    border-bottom-right-radius: 22px;
+    margin-top: 290px;
+    margin-left: 65px;
+}
+#main_box_border
+{
+    width: 950px;
+    height: 550px;
+    margin-left: 500px;
+    margin-top: 50px;
+    border-top-left-radius: 50px;
+    border-bottom-right-radius: 50px;
+}
+#submit_btn
+{
+   margin-left: 600px;
+   margin-top: 10px;
+   width: 100px;
+   height: 35px;
+   font-size: 20px;
+   cursor: pointer;
+   background-color: rgb(179, 170, 187);
+   color: white;
+}
+#ref_captcha_id
+{
+   position: relative;
+   left: 237px;
+   top: -30px;
+   cursor: pointer;
+}
+#og_captcha
+{
+    margin-left: 170px;
+    background-color: aqua;
+    width: 80px;
+    height: 30px;
+    padding-left: 10px;
+    padding-top: 10px;
+    margin-top: 20px;
+}
+#word_spacing1
+{
+    word-spacing: 100px;
+}
+#word_spacing2
+{
+    word-spacing: 113px;
+}
+#word_spacing3
+{
+    word-spacing: 105px;
+}
+#word_spacing4
+{
+    word-spacing: 62px;
+}
+#word_spacing5
+{
+    word-spacing: 31px;
+}
+#word_spacing6
+{
+    word-spacing: 34px;
+}
+#word_spacing7
+{
+    word-spacing: 20px;
+}
+#word_spacing8
+{
+    word-spacing: 20px;
+}
+input
+{
+    height: 25px;
+}
+#heading
+{
+    position: absolute;
+    top: -12px;
+    left: 700px;
+}
+#gender_hobby
+{
+   margin-left: 950px;
+   margin-top: -50px;
+}
+#div_ki_image
+{
+  border: solid white 3px;
+  width: 330px;
+  height: 300px;
+  margin-left: 1060px;
+  margin-top: -470px;
+}
+#file_input_type
+{
+  margin-left: 1140px;
+  margin-top: 10px;
+}
+.of_bulb
+{
+   width: 40px;
+   height: 40p
+}
+#left
+{
+  transform: rotate(270deg);
+  position: absolute;
+  left: -300px;
+  top: 340px;
+}
+#bottom
+{
+           transform: rotate(-360deg);
+           position: absolute;
+           left: 50px;
+           top: 650px;   
+}
+#right
+ {
+            transform: rotate(270deg);
+            position: absolute;
+            left: 1140px;
+            top: 270px;
+            width: 700px;
+          }
+#heading
+{
+            position: absolute;
+            top: -12px;
+            left: 650px;
+            font-size: 30px;
+            color: white;
+            font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+          }
+          #countdown
+          {
+            position: absolute;
+            top: 120px;
+            left: 1120px;
+            font-size: 24px;
+            color: orange;
+          }
+
+    </style>
+    <script>
+var uname_1 = false;
+var uage_1 = false;
+var umail_1 = false;
+var upass_1 = false;
+var udob_1 = false;
+var utob_1 = false;
+var ucap_1 = false;
+var ugender_1 = false;
+var umob_1 =false;
+var uhobby_1 = false;
+function uname_keycode(event) 
+{
+  var KEYCODE = event.which;
+  if ((KEYCODE >= 65 && KEYCODE <= 90) || (KEYCODE >= 97 && KEYCODE <= 122) || (KEYCODE==32))
+  {
+    return true;
+  } else {
+    event.preventDefault();
+    return false;
+  }
+}
+
+
+ function umob_keycode(event)
+{
+  var KEYCODE = event.which;
+  if (KEYCODE >= 48 && KEYCODE <= 57) {
+    return true;
+  } else {
+    event.preventDefault();
+    return false;
+  }
+}
+function uage_keycode(event) {
+  var KEYCODE = event.which;
+  if (KEYCODE >= 48 && KEYCODE <= 57) {
+    return true;
+  } else {
+    event.preventDefault();
+    return false;
+  }
+}
+
+function uname_function() {
+  var UNAME = document.getElementById("name").value;
+  if (UNAME == "") {
+    document.getElementById("uname_show_msg").innerText = " Pls_Fill_Name !!";
+    document.getElementById("uname_show_msg").style.color = "red";
+    uname_1 = false;
+  } else {
+    document.getElementById("uname_show_msg").innerText = "";
+    uname_1 = true;
+  }
+  submit();
+}
+
+function uage_function() {
+  var UAGE = document.getElementById("age").value;
+  var UAGE_LENGTH = UAGE.length;
+  if (UAGE == "") {
+    document.getElementById("uage_show_msg").innerText = " Pls_Fill_Age !!";
+    document.getElementById("uage_show_msg").style.color = "red";
+    uage_1 = false;
+  } else if (UAGE_LENGTH > 3) {
+    document.getElementById("age").value = "";
+    document.getElementById("uage_show_msg").innerText = " Pls_Fill_Age !!";
+    document.getElementById("uage_show_msg").style.color = "red";
+  } else if (UAGE == 0) {
+    document.getElementById("age").value = "";
+    document.getElementById("uage_show_msg").innerText = " Pls_Fill_Age !!";
+    document.getElementById("uage_show_msg").style.color = "red";
+  } else {
+    document.getElementById("uage_show_msg").innerText = "";
+    uage_1 = true;
+  }
+  submit();
+}
+
+function umail_function() {
+  var UMAIL = document.getElementById("email").value;
+  //abhi09@gmail.com
+  var PATTERN = /[a-z]{3,}[0-9]{2}[@]{1}[a-z]{5,}[.]{1}[a-z]{2,}/;
+  if (UMAIL == "") {
+    document.getElementById("umail_show_msg").innerText = " Pls_Fill_Mail !!";
+    umail_1 = false;
+  } else if (PATTERN.test(UMAIL)) {
+    document.getElementById("umail_show_msg").innerText = " Correct Email Address ✔";
+    document.getElementById("umail_show_msg").style.color = "green";
+    umail_1 = true;
+  } else {
+    document.getElementById("umail_show_msg").innerText = " InCorrect Email Address ✗  EX:- abhi09@gmail.com" ;
+    document.getElementById("umail_show_msg").style.color = "red";
+    umail_1 = false;
+  }
+  submit();
+}
+
+function upass_function() {
+  var UPASS = document.getElementById("pass").value;
+  if (UPASS == "") {
+    document.getElementById("upass_show_msg").innerText = " Pls_Fill_Pass !!";
+    upass_1 = false;
+  } else {
+    document.getElementById("upass_show_msg").innerText = "";
+    upass_1 = true;
+  }
+  submit();
+}
+
+function udob_function() {
+  var UDOB = document.getElementById("dob").value;
+  if (UDOB == "") {
+    document.getElementById("udob_show_msg").innerText = " Pls_Fill_dob !!";
+    udob_1 = false;
+  } else {
+    document.getElementById("udob_show_msg").innerText = "";
+    udob_1 = true;
+  }
+  submit();
+}
+
+function unumber_function() 
+{
+  var UMOBILENUMBER = document.getElementById("umob").value;
+  var  MOBILELENGTH = UMOBILENUMBER.length
+  if (UMOBILENUMBER == "") {
+    document.getElementById("umob_no_show_msg").innerText = " Pls_Fill_Mobile_No. !!";
+    umob_1 = false;
+  } if (UMOBILENUMBER != "")
+  {
+    document.getElementById("umob_no_show_msg").innerText = "";
+  }
+  if (MOBILELENGTH >= 10)
+  {
+    umob_1 = true;
+  }
+  submit();
+}
+
+function utob_function() {
+  var UTOB = document.getElementById("tob").value;
+  if (UTOB == "") {
+    document.getElementById("utob_show_msg").innerText = " Pls_Fill_tob !!";
+    utob_1 = false;
+  } else {
+    document.getElementById("utob_show_msg").innerText = "";
+    utob_1 = true;
+  }
+  submit();
+}
+
+function show_pass() {
+  document.getElementById("pass").type = "password";
+  document.getElementById("slash_eye").style.display = "none";
+  document.getElementById("normal_eye").style.display = "block";
+}
+function hide_pass() {
+  document.getElementById("pass").type = "text";
+  document.getElementById("slash_eye").style.display = "block";
+  document.getElementById("normal_eye").style.display = "none";
+}
+
+function submit() {
+  var check = uname_1 && uage_1 && umail_1 && upass_1 && udob_1 && utob_1 && ucap_1 && ugender_1 && umob_1 && uhobby_1;
+  if (check == true) {
+    document.getElementById("submit_btn").disabled = false;
+  } else {
+    document.getElementById("submit_btn").disabled = true;
+  }
+}
+
+function fillup_msg_show() {
+
+  var uname = document.getElementById("name").value;
+  if (uname == "") {
+    document.getElementById("uname_show_msg").innerText = " Pls_Fill_Name !!";
+    document.getElementById("uname_show_msg").style.color = "red";
+  }
+
+  var UAGE = document.getElementById("age").value;
+  if (UAGE == "") {
+    document.getElementById("uage_show_msg").innerText = " Pls_Fill_Age !!";
+    document.getElementById("uage_show_msg").style.color = "red";
+  }
+
+  var UMAIL = document.getElementById("email").value;
+  if (UMAIL == "") {
+    document.getElementById("umail_show_msg").innerText = " Pls_Fill_Email !!";
+    document.getElementById("umail_show_msg").style.color = "red";
+  }
+  var PASS = document.getElementById("pass").value;
+  if (PASS == "") {
+    document.getElementById("upass_show_msg").innerText = " Pls_Fill_Pass !!";
+    document.getElementById("upass_show_msg").style.color = "red";
+  }
+
+  var MOBNUMBER = document.getElementById("umob").value
+  if(MOBNUMBER== "")
+  {
+    document.getElementById("umob_no_show_msg").innerText = "Pls_Fill_Mobile_No. !!";
+    document.getElementById("umob_no_show_msg").style.color = "red";
+  }
+
+  var DOB = document.getElementById("dob").value;
+  if (DOB == "") {
+    document.getElementById("udob_show_msg").innerText = " Pls_Fill_dob!!";
+    document.getElementById("udob_show_msg").style.color = "red";
+  }
+
+  var TOB = document.getElementById("tob").value;
+  if (TOB == "") {
+    document.getElementById("utob_show_msg").innerText = " Pls_Fill_dob !!";
+    document.getElementById("utob_show_msg").style.color = "red";
+  }
+  var UCAP = document.getElementById("captcha_id").value;
+  if (UCAP == "") {
+    document.getElementById("captcha_show_msg").innerText =
+      " Pls_Fill_Captcha !!";
+    document.getElementById("captcha_show_msg").style.color = "red";
+  }
+  var genderRadios = document.getElementsByName("gender");
+var isChecked = false;
+for (var i = 0; i < genderRadios.length; i++) {
+  if (genderRadios[i].checked) {
+    isChecked = true;
+    break;
+  }
+}
+if (!isChecked) {
+  document.getElementById("gender_show_msg").innerText = "Pls_Select_Gender !!";
+  document.getElementById("gender_show_msg").style.color = "red";
+}
+  var d = new Date();
+  document.getElementById("showtimer").innerText =d.toLocaleTimeString("en-us");
+  setInterval(function () {
+    var d = new Date();
+    document.getElementById("showtimer").innerText =d.toLocaleTimeString("en-us");
+  }, 100);
+
+  var currenthours = d.getHours();
+  if (currenthours >= 4 && currenthours < 12) {
+    document.getElementById("msg").innerText = "GOOD MORNING";
+    document.getElementById("msg").style.color = "black";
+    document.getElementById("image").src = "goodmornig.jpg";
+  } else if (currenthours >= 12 && currenthours < 16) {
+    document.getElementById("msg").innerText = "AFTERNOON";
+    document.getElementById("msg").style.color = "black";
+    document.getElementById("image").src = "goodafternoon.jpg";
+  } else if (currenthours >= 16 && currenthours < 19) {
+    document.getElementById("msg").innerText = "GOOD EVENING";
+    document.getElementById("msg").style.color = "black";
+    document.getElementById("image").src = "goodevening.jpg";
+  } else {
+    document.getElementById("msg").innerText = "GOOD NIGHT";
+    document.getElementById("msg").style.color = "black";
+    document.getElementById("image").src = "goodnight.jpg";
+  }
+}
+
+function onkeyup_captcha() {
+  var CAPTCHA = document.getElementById("captcha_id").value;
+  var CHECK_CAPTCHA = document.getElementById("captcha_original").innerText;
+  if (CAPTCHA == "") {
+    document.getElementById("captcha_show_msg").innerText =
+      "Pls_Fill_Captcha !!";
+    ucap_1 = false;
+  } else {
+    document.getElementById("captcha_show_msg").innerText = "";
+    document.getElementById("captcha_show_msg").innerText =
+      "InCorrect_Capchta  ✗";
+    document.getElementById("captcha_show_msg").style.color = "red";
+  }
+  if (CAPTCHA != CHECK_CAPTCHA) {
+    ucap_1 = false;
+  }
+  if (CAPTCHA == CHECK_CAPTCHA) {
+    ucap_1 = true;
+    document.getElementById("captcha_show_msg").innerText = "Correct_Capchta ✔";
+    document.getElementById("captcha_show_msg").style.color = "green";
+  }
+  submit();
+}
+
+function genrate_captcha() {
+  var CHAR =
+    "QWERTYUIOPLKJHGFDSAZXCVBNMqwertyuiopmnbvcxzasdfghjkl0321456987!@#$%&*?";
+  var CAPTCHA = "";
+  for (var i = 0; i < 4; i++) {
+    CAPTCHA = CAPTCHA + CHAR.charAt(Math.floor(Math.random() * CHAR.length));
+  }
+  document.getElementById("captcha_original").innerText = CAPTCHA;
+}
+
+
+
+function ugender_function() {
+  var genderRadios = document.getElementsByName("gender");
+  var isChecked = false;
+
+  for (var i = 0; i < genderRadios.length; i++) {
+    if (genderRadios[i].checked) {
+      isChecked = true;
+      break;
+    }
+  }
+
+  if (!isChecked) {
+    document.getElementById("gender_show_msg").innerText = "Pls_Select_Gender !!";
+    document.getElementById("gender_show_msg").style.color = "red";
+    ugender_1 = false;
+  } else {
+    document.getElementById("gender_show_msg").innerText = "";
+    ugender_1 = true;
+  }
+
+  submit();
+}
+
+
+function validateHobbies() {
+  var hobbies = document.getElementsByName("hobby");
+  var count = 0;
+
+  for (var i = 0; i < hobbies.length; i++) {
+    if (hobbies[i].checked) {
+      count++;
+    }
+  }
+
+  if (count < 2) {
+    document.getElementById("hobby_show_msg").innerText = "Please select at least 2 hobbies!";
+    document.getElementById("hobby_show_msg").style.color = "red";
+    uhobby_1 = false;
+  } else {
+    document.getElementById("hobby_show_msg").innerText = "";
+    uhobby_1 = true;
+  }
+
+  submit();
+}
+
+
+ var timeLeft = 10; 
+
+        var timer = setInterval(function(){
+            var minutes = parseInt(timeLeft / 60);
+            var seconds = timeLeft % 60;
+
+            if(seconds < 10){
+                seconds = "0" + seconds;
+            }
+            if(minutes < 10){
+                minutes = "0" + minutes;
+            }
+
+            document.getElementById("timer").innerHTML = minutes + ":" + seconds;
+
+            if(timeLeft <= 10){
+                document.getElementById("timer").style.color = "red";
+                document.getElementById("message").innerHTML = "Only few seconds left!";
+            }
+
+            timeLeft--;
+
+            if(timeLeft < 0){
+                clearInterval(timer);
+                window.location.href = "time_out_page.html";
+            }
+        }, 1000);
+
+        
+         var bulb_on = false
+
+        setInterval (function()
+    {
+        var IMG = document.getElementsByClassName("of_bulb");
+        for (i=0 ; i< IMG.length;i++)
+    {
+        if (bulb_on == true)
+    {
+        IMG[i].src="./bulbof.jpg";
+    }
+    else
+    {
+        IMG[i].src="./bulbon.jpg";
+    }
+    }
+    bulb_on =!bulb_on
+    } ,300);
+
+
+
+
+    // 2 min 45 sec = 165 seconds
+var timeLeft = 15;
+
+var timer = setInterval(function() {
+    var minutes = parseInt(timeLeft / 60);
+    var seconds = timeLeft % 60;
+
+    // Formatting
+    if (seconds < 10) {
+        seconds = "0" + seconds;
+    }
+    if (minutes < 10) {
+        minutes = "0" + minutes;
+    }
+
+    // Show timer
+    document.getElementById("countdown").innerHTML = "TIME LEFT :- "+minutes + ":" + seconds;
+
+    // Timer color warning
+    if (timeLeft <= 10) {
+        document.getElementById("countdown").style.color = "red";
+    }
+
+    // Decrease time
+    timeLeft--;
+
+    // Jab timer khatam ho jaye
+    if (timeLeft < 0) {
+        clearInterval(timer);
+        window.location.href = "form_unsubmitted.html"; // Redirect
+    }
+}, 1000);
+   
+    </script>
+</head>
+<body onload="fillup_msg_show() ,genrate_captcha()">
+  <div id="top">
+
+      
+
+        <img  class="of_bulb" src="./bulbof.jpg">
+        <img  class="of_bulb" src="./bulbof.jpg">
+        <img  class="of_bulb" src="./bulbof.jpg">
+        <img  class="of_bulb" src="./bulbof.jpg">
+        <img  class="of_bulb" src="./bulbof.jpg">
+        <img  class="of_bulb" src="./bulbof.jpg">
+        <img  class="of_bulb" src="./bulbof.jpg">
+        <img  class="of_bulb" src="./bulbof.jpg">
+        <img  class="of_bulb" src="./bulbof.jpg">
+        <img  class="of_bulb" src="./bulbof.jpg">
+        <img  class="of_bulb" src="./bulbof.jpg">
+        <img  class="of_bulb" src="./bulbof.jpg">
+        <img  class="of_bulb" src="./bulbof.jpg">
+        <img  class="of_bulb" src="./bulbof.jpg">
+        <img  class="of_bulb" src="./bulbof.jpg">
+        <img  class="of_bulb" src="./bulbof.jpg">
+        <img  class="of_bulb" src="./bulbof.jpg">
+        <img  class="of_bulb" src="./bulbof.jpg">
+        <img  class="of_bulb" src="./bulbof.jpg">
+        <img  class="of_bulb" src="./bulbof.jpg">
+        <img  class="of_bulb" src="./bulbof.jpg">
+        <img  class="of_bulb" src="./bulbof.jpg">
+        <img  class="of_bulb" src="./bulbof.jpg">
+        <img  class="of_bulb" src="./bulbof.jpg">
+        <img  class="of_bulb" src="./bulbof.jpg">
+        <img  class="of_bulb" src="./bulbof.jpg">
+        <img  class="of_bulb" src="./bulbof.jpg">
+        <img  class="of_bulb" src="./bulbof.jpg">
+        <img  class="of_bulb" src="./bulbof.jpg">
+        <img  class="of_bulb" src="./bulbof.jpg">
+        <img  class="of_bulb" src="./bulbof.jpg">
+        <img  class="of_bulb" src="./bulbof.jpg">
+        <img  class="of_bulb" src="./bulbof.jpg">
+        <img  class="of_bulb" src="./bulbof.jpg">
+        <img  class="of_bulb" src="./bulbof.jpg">
+    </div>
+    <img src="" id="GIF">
+    <div id="left">
+        <img  class="of_bulb" src="./bulbof.jpg">
+        <img  class="of_bulb" src="./bulbof.jpg">
+        <img  class="of_bulb" src="./bulbof.jpg">
+        <img  class="of_bulb" src="./bulbof.jpg">
+        <img  class="of_bulb" src="./bulbof.jpg">
+        <img  class="of_bulb" src="./bulbof.jpg">
+        <img  class="of_bulb" src="./bulbof.jpg">
+        <img  class="of_bulb" src="./bulbof.jpg">
+        <img  class="of_bulb" src="./bulbof.jpg">
+        <img  class="of_bulb" src="./bulbof.jpg">
+        <img  class="of_bulb" src="./bulbof.jpg">
+        <img  class="of_bulb" src="./bulbof.jpg">
+        <img  class="of_bulb" src="./bulbof.jpg">
+        <img  class="of_bulb" src="./bulbof.jpg">
+        <img  class="of_bulb" src="./bulbof.jpg">
+
+
+    </div>
+    <div id="bottom">
+        <img  class="of_bulb" src="./bulbof.jpg">
+        <img  class="of_bulb" src="./bulbof.jpg">
+        <img  class="of_bulb" src="./bulbof.jpg">
+        <img  class="of_bulb" src="./bulbof.jpg">
+        <img  class="of_bulb" src="./bulbof.jpg">
+        <img  class="of_bulb" src="./bulbof.jpg">
+        <img  class="of_bulb" src="./bulbof.jpg">
+        <img  class="of_bulb" src="./bulbof.jpg">
+        <img  class="of_bulb" src="./bulbof.jpg">
+        <img  class="of_bulb" src="./bulbof.jpg">
+        <img  class="of_bulb" src="./bulbof.jpg"> 
+        <img  class="of_bulb" src="./bulbof.jpg">
+        <img  class="of_bulb" src="./bulbof.jpg">
+        <img  class="of_bulb" src="./bulbof.jpg">
+        <img  class="of_bulb" src="./bulbof.jpg">
+        <img  class="of_bulb" src="./bulbof.jpg">
+        <img  class="of_bulb" src="./bulbof.jpg">
+        <img  class="of_bulb" src="./bulbof.jpg">
+        <img  class="of_bulb" src="./bulbof.jpg">
+        <img  class="of_bulb" src="./bulbof.jpg">
+        <img  class="of_bulb" src="./bulbof.jpg">
+        <img  class="of_bulb" src="./bulbof.jpg">
+        <img  class="of_bulb" src="./bulbof.jpg"> 
+        <img  class="of_bulb" src="./bulbof.jpg">
+        <img  class="of_bulb" src="./bulbof.jpg">
+        <img  class="of_bulb" src="./bulbof.jpg">
+        <img  class="of_bulb" src="./bulbof.jpg">
+        <img  class="of_bulb" src="./bulbof.jpg">
+        <img  class="of_bulb" src="./bulbof.jpg">
+        <img  class="of_bulb" src="./bulbof.jpg">
+        <img  class="of_bulb" src="./bulbof.jpg">
+        <img  class="of_bulb" src="./bulbof.jpg">
+        <img  class="of_bulb" src="./bulbof.jpg">
+
+    </div>
+    <div id="right">
+        <img  class="of_bulb" src="./bulbof.jpg">
+        <img  class="of_bulb" src="./bulbof.jpg">
+        <img  class="of_bulb" src="./bulbof.jpg">
+        <img  class="of_bulb" src="./bulbof.jpg">
+        <img  class="of_bulb" src="./bulbof.jpg">
+        <img  class="of_bulb" src="./bulbof.jpg">
+        <img  class="of_bulb" src="./bulbof.jpg">
+        <img  class="of_bulb" src="./bulbof.jpg">
+        <img  class="of_bulb" src="./bulbof.jpg">
+        <img  class="of_bulb" src="./bulbof.jpg">
+        <img  class="of_bulb" src="./bulbof.jpg">
+        <img  class="of_bulb" src="./bulbof.jpg">
+        <img  class="of_bulb" src="./bulbof.jpg">
+        <img  class="of_bulb" src="./bulbof.jpg">
+    </div>
+    <div id="main_box_border"></div>
+    <img src="./IMG/kbc_bg_img.jpg" id="bg_image_kbc">
+    <h1 id="showtimer"></h1>
+    <h1 id="msg"></h1>
+    <img src="" id="image">
+    <form action="form_submitted.html" onsubmit="return validation()">
+      <h1 id="countdown"></h1>
+        <div id="form_page">
+            <span class="white_color"> NAME </span> <span id="word_spacing1">:- </span>
+            <input type="text" id="name" onkeyup="uname_function()" onkeypress="uname_keycode(event)">
+            <span id="uname_show_msg"></span>
+            <br><br>
+
+
+            <span class="white_color">AGE </span><span id="word_spacing2">:- </span>
+            <input type="text" id="age" onkeyup="uage_function()" onkeypress="uage_keycode(event)">
+            <span id="uage_show_msg"></span>
+            <br><br>
+
+            
+            <span class="white_color">EMAIL</span><span id="word_spacing3">:- </span> 
+            <input type="email" id="email" onkeyup="umail_function()">
+            <span id="umail_show_msg"></span>
+            <br><br>
+
+
+            <span class="white_color">PASSWORD</span><span id="word_spacing4">:- </span> 
+            <input type="password" id="pass" onkeyup="upass_function()">
+            <span id="upass_show_msg"></span>
+            <i class="fa fa-eye" aria-hidden="true" id="normal_eye" onclick="hide_pass()"></i>
+            <i class="fa fa-eye-slash" aria-hidden="true" id="slash_eye" onclick="show_pass()" style="display: none;"></i>
+            <br><br>
+
+            <span class="white_color">MOBILE NUMBER</span><span id="word_spacing8">:- </span>
+            <input type="text" id="umob" onkeyup="unumber_function()" maxlength="10" onkeypress="umob_keycode(event)">
+            <span id="umob_no_show_msg"></span>
+            <br><br>
+
+
+        
+            <span class="white_color">DATE OF BIRTH </span><span id="word_spacing5">:- </span> 
+            <input type="date" id="dob"  onchange="udob_function()">
+            <span id="udob_show_msg" ></span>
+            <br><br>
+
+
+            <span class="white_color">TIME OF BIRTH </span><span id="word_spacing6">:- </span> 
+            <input type="time" id="tob"  onchange="utob_function()">
+            <span id="utob_show_msg"></span>
+            <br><br>
+
+
+            <label for="captcha_id" style="color: black;">ENTER CAPTCHA</label><span id="word_spacing7">:- </span>
+            <input type="text" id="captcha_id" placeholder="Enter Captcha" onfocus="onfocus_captcha()" onkeyup="onkeyup_captcha()">
+            <span id="captcha_show_msg"></span>
+            <br>
+            <div id="og_captcha">
+            <span id="captcha_original"></span>
+           </div>
+            <i class="fa fa-refresh" onclick="genrate_captcha()" id="ref_captcha_id"></i>
+            </div>
+        </div>
+        <div id="gender_hobby">
+       <span class="white_color"> GENDER</span> <input type="radio" value="male" name="gender" onclick="ugender_function()"><span class="white_color">MALE</span>
+                  <input type="radio" value="female" name="gender"onclick="ugender_function()"><span class="white_color">FEMALE</span>
+                  <span id="gender_show_msg"></span>
+                  <br><br>
+
+        <span class="white_color">HOBBIES </span> <input type="checkbox" name="hobby" onclick="validateHobbies()"><span class="white_color">MUSIC</span>
+                   <input type="checkbox" name="hobby" onclick="validateHobbies()"><span class="white_color">DANCING</span>
+                   <input type="checkbox" name="hobby" onclick="validateHobbies()"><span class="white_color">READING</span>
+                   <input type="checkbox" name="hobby" onclick="validateHobbies()"><span class="white_color">WRITING</span>
+                   <br>
+                   <span id="hobby_show_msg"></span>
+                  </div>
+        <div id="main">
+        <input type="submit" disabled  id="submit_btn">
+    </div>
+       </form> 
+    </body>
+</html>
